@@ -24,3 +24,9 @@ For child lanes, `start` returns a session and run ID. Read a `done` or
 `running` record. A completion message is a pointer, not the child's answer.
 `close` retires a lane; `forget` removes its daemon resume recipe, not native
 Qwen history. Use `describe` for product-specific open fields and policies.
+
+## Lane model discovery
+
+Use the Sessionbus `models` action with `product` and optional `host`
+to get the model IDs for a fresh lane. If the returned state is `available`,
+pass a returned ID unchanged as `open.model` when spawning on that host.
