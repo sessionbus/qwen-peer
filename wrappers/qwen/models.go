@@ -26,7 +26,13 @@ func (*Wrapper) Models(ctx context.Context) ([]string, error) {
 		return nil, errors.New("invalid Qwen model catalog")
 	}
 	models := make([]string, 0, len(catalog.Models))
+	// Provider entries can share a selector. The native -m argument takes only the ID.
+	seen := make(map[string]bool, len(catalog.Models))
 	for _, model := range catalog.Models {
+		if seen[model.ID] {
+			continue
+		}
+		seen[model.ID] = true
 		models = append(models, model.ID)
 	}
 	return models, nil
